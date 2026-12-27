@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Safety and data{% endblock %}
+{% block body %}
+<h1>Safety, data and limits</h1>
+<div class="grid two">
+  <div class="card"><h3>What it will not do</h3><ul><li>Shut down or control any machine.</li><li>Guarantee that a failure will be prevented.</li><li>Replace a safety check or a technician's judgement.</li></ul></div>
+  <div class="card"><h3>Data in use</h3><p>Source: <b>{{ meta.source }}</b>. {{ meta.rows }} rows, {{ meta.machines|length }} machines.</p>{% if synthetic %}<p>This data is simulated. Accuracy figures describe the simulator and say nothing about a real workshop.</p>{% endif %}</div>
+  <div class="card"><h3>Known limits</h3><ul><li>Sudden faults with no warning signs will be missed.</li><li>New machines are scored using other machines' history.</li><li>Missing sensors lower confidence.</li></ul></div>
+  <div class="card"><h3>Privacy</h3><p>Only a username and a hashed password are stored for each account. Traces you analyse are not saved.</p></div>
+</div>
+{% endblock %}

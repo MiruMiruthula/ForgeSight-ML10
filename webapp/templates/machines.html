@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% import "macros.html" as ui with context %}{% block title %}Machines{% endblock %}
+{% block body %}
+<h1>Machines</h1><input id="filter" placeholder="Search by machine ID or status" aria-label="Search machines">
+<div class="scroll"><table id="filtered"><tr><th></th><th>Machine</th><th>Status</th><th>Risk</th><th>Running hours</th><th>Since maintenance</th><th>Temp °C</th><th>Vibration</th><th>Last reading</th></tr>
+{% for m in machines %}<tr class="item"><td><img class="thumb" src="{{ url_for('static', filename='img/machine' ~ art(m.machine_id) ~ '.svg') }}" alt=""></td>
+<td><a href="{{ url_for('machine', mid=m.machine_id) }}">{{ m.machine_id }}</a></td><td>{{ ui.pill(m.level) }}</td><td>{{ '–' if m.risk is none else (m.risk*100)|round|int ~ '%' }}</td>
+<td>{{ m.operating_hours }}</td><td>{{ m.hours_since_maintenance }} h</td><td>{{ m.temperature if m.temperature is not none else 'gap' }}</td><td>{{ m.vibration if m.vibration is not none else 'gap' }}</td><td>{{ m.time }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

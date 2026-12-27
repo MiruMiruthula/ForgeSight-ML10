@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% import "macros.html" as ui with context %}{% block title %}Dashboard{% endblock %}
+{% block body %}
+<h1>Workshop overview</h1>
+<p class="muted">Latest reading of each machine. Warning window: {{ meta.horizon_hours }} operating hours.</p>
+<section class="stats">
+  <div class="inspect"><b>{{ counts.Inspect }}</b><span>need inspection</span></div>
+  <div class="watch"><b>{{ counts.Watch }}</b><span>to watch</span></div>
+  <div class="normal"><b>{{ counts.Normal }}</b><span>normal</span></div>
+  <div><b>{{ counts.Serviced }}</b><span>just maintained</span></div>
+  <div><b>{{ queue|selectattr('slot','equalto','Scheduled today')|list|length }}</b><span>inspections scheduled today</span></div>
+</section>
+<div class="grid cards">{% for m in machines %}{{ ui.card(m) }}{% endfor %}</div>
+{% endblock %}

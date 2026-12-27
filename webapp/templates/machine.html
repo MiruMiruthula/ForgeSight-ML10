@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% import "macros.html" as ui with context %}{% block title %}{{ m.machine_id }}{% endblock %}
+{% block body %}
+<div class="row"><h1>{{ m.machine_id }} {{ ui.pill(m.level) }}</h1><span class="muted">Last reading {{ m.time }}</span></div>
+<div class="grid two">
+  <article class="card">{% include "alert_body.html" %}</article>
+  <article class="card"><h3>Your decision</h3>
+    {% if m.override %}<p><b>{{ m.override.text }}</b> by {{ m.override.by }}, {{ m.override.at }}. {{ m.override.note }}</p>{% endif %}
+    <form method="post" action="{{ url_for('override', mid=m.machine_id) }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>Action<select name="decision">{% for k, v in decisions.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+      <label>Note<input name="note" maxlength="200" placeholder="What did you see?"></label>
+      <button class="btn">Save decision</button>
+    </form>
+  </article>
+</div>
+<script type="application/json" id="series">{{ data|tojson }}</script>
+<div class="card"><h3>Estimated risk</h3><div class="chart" data-key="risk" data-color="#f59e0b"></div></div>
+<div class="grid two"><div class="card"><h3>Temperature °C</h3><div class="chart" data-key="temperature" data-color="#f43f5e"></div></div>
+<div class="card"><h3>Vibration</h3><div class="chart" data-key="vibration" data-color="#22d3ee"></div></div></div>
+<p class="muted">Vertical lines: green is planned maintenance, red is a fault. Breaks in a line are sensor gaps.</p>
+<div class="grid two"><div class="card"><h3>Maintenance history</h3><table>{% for e in events %}<tr><td>{{ e.timestamp.strftime('%d %b %Y %H:%M') }}</td><td>{{ e.maintenance_event }}</td></tr>{% else %}<tr><td>None recorded</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Decision history</h3><table>{% for h in history %}<tr><td>{{ h.at }}</td><td>{{ h.username }}</td><td>{{ decisions[h.decision] }} {{ h.note }}</td></tr>{% else %}<tr><td>No decisions yet</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

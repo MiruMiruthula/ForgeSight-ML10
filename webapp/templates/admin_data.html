@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Data and model{% endblock %}
+{% block body %}
+<h1>Data and model</h1>
+<p>Current: <b>{{ meta.source }}</b>, {{ meta.rows }} rows, version {{ meta.version }}. <a href="{{ url_for('admin_download') }}">Download current data</a></p>
+<div class="grid two">
+<form class="card" method="post" enctype="multipart/form-data"><h3>Train on your own file</h3><input type="hidden" name="csrf" value="{{ csrf }}">
+<p>CSV, up to {{ max_rows }} rows and 8 MB, columns: <code>{{ columns|join(', ') }}</code></p>
+<label>Data file<input type="file" name="data" accept=".csv" required></label>
+<label>Warning window (operating hours)<input type="number" name="horizon" value="{{ meta.horizon_hours }}" min="4" max="500"></label>
+<button class="btn">Upload and retrain</button></form>
+<form class="card" method="post"><h3>Return to simulated data</h3><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="reset">
+<label>Warning window<input type="number" name="horizon" value="{{ meta.horizon_hours }}" min="4" max="500"></label><button class="btn ghost">Reset and retrain</button></form>
+</div>
+<p class="muted">On Render's free plan, uploaded files are lost when the service restarts. See README to keep your file permanently.</p>
+{% endblock %}

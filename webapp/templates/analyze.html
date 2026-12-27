@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% import "macros.html" as ui with context %}{% block title %}Analyze a trace{% endblock %}
+{% block body %}
+<h1>Analyze a new machine trace</h1>
+<form class="card" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf }}">
+<p>Columns required: <code>{{ columns|join(', ') }}</code></p>
+<label>CSV file<input type="file" name="trace" accept=".csv" required></label><button class="btn">Analyze</button>
+<a href="{{ url_for('sample_trace') }}">Download a sample new-machine trace</a></form>
+{% if results %}<div class="grid two">{% for m in results %}<article class="card"><div class="row"><h3>{{ m.machine_id }}</h3>{{ ui.pill(m.level) }}</div>{% include "alert_body.html" %}</article>{% endfor %}</div>{% endif %}
+{% endblock %}

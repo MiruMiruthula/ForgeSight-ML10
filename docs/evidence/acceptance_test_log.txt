@@ -1,0 +1,18 @@
+test_at01_maintenance_reset_boundary (tests.test_acceptance.Acceptance.test_at01_maintenance_reset_boundary) ... 
+AT-01 M01: pre-maintenance vibration +50 changed 0 of 79 post-reset feature rows
+ok
+test_at02_new_machine_states_limits (tests.test_acceptance.Acceptance.test_at02_new_machine_states_limits) ... 
+AT-02 Low confidence; ['This machine was not in the training data, so accuracy for it is unverified.', 'No failure history for this machine. The score is borrowed from other machines.']
+ok
+test_at03_reduced_capacity_recalculates (tests.test_acceptance.Acceptance.test_at03_reduced_capacity_recalculates) ... 
+AT-03 8 h: inspections=32 deferred=0 caught=23 missed=3 cost=3080
+AT-03 2 h: inspections=26 deferred=8 caught=17 missed=9 cost=6440
+AT-03 0 h: inspections=0 deferred=39 caught=0 missed=26 cost=15600ok
+test_nfr01_no_future_readings_in_features (tests.test_acceptance.Acceptance.test_nfr01_no_future_readings_in_features) ... ok
+test_nfr03_override_audit_replay_and_access (tests.test_acceptance.Acceptance.test_nfr03_override_audit_replay_and_access) ... ok
+test_serviced_machine_has_no_forecast (tests.test_acceptance.Acceptance.test_serviced_machine_has_no_forecast) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 12.619s
+
+OK

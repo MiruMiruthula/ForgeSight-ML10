@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% import "macros.html" as ui with context %}{% block title %}Alerts{% endblock %}
+{% block body %}
+<h1>Actionable alerts</h1>
+<div class="grid two">{% for m in machines %}<article class="card">
+  <div class="row"><h3><a href="{{ url_for('machine', mid=m.machine_id) }}">{{ m.machine_id }}</a></h3>{{ ui.pill(m.level) }}</div>
+  {% include "alert_body.html" %}
+  {% if m.override %}<p class="muted">{{ m.override.text }} by {{ m.override.by }}, {{ m.override.at }}</p>{% endif %}
+  <a class="btn small" href="{{ url_for('machine', mid=m.machine_id) }}">Review and decide</a>
+</article>{% else %}<div class="card empty"><img src="{{ url_for('static', filename='img/sense.svg') }}" alt=""><h3>No alerts right now</h3><p>Every machine is below the alert level. This does not guarantee they will not fail.</p><a href="{{ url_for('replay') }}">See past alerts in Replay</a></div>{% endfor %}</div>
+{% endblock %}

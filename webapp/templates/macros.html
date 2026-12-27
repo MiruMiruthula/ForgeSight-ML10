@@ -1,0 +1,10 @@
+{% macro pill(level) %}<span class="pill {{ level|lower }}">{{ level }}</span>{% endmacro %}
+{% macro card(m) %}
+<a class="card machine-card {{ m.level|lower }}" href="{{ url_for('machine', mid=m.machine_id) }}">
+  <div class="row"><img src="{{ url_for('static', filename='img/machine' ~ art(m.machine_id) ~ '.svg') }}" alt="">{{ pill(m.level) }}</div>
+  <h3>{{ m.machine_id }}</h3>
+  {% if m.risk is none %}<p>Just maintained: no forecast yet.</p>{% else %}<div class="meter"><i data-w="{{ (m.risk*100)|round }}"></i></div>
+  <p><b>{{ (m.risk*100)|round|int }}%</b> estimated risk · {{ m.confidence }} confidence</p>{% endif %}
+  {% if m.override %}<p class="muted">{{ m.override.text }}</p>{% endif %}
+</a>
+{% endmacro %}

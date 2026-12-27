@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Admin{% endblock %}
+{% block body %}
+<h1>Administration</h1>
+<section class="stats"><div><b>{{ counts.users }}</b><span>accounts</span></div><div><b>{{ counts.overrides }}</b><span>technician decisions</span></div><div><b>{{ counts.audit }}</b><span>audit entries</span></div></section>
+<div class="grid three">
+<a class="card" href="{{ url_for('admin_data') }}"><img class="art" src="{{ url_for('static', filename='img/sense.svg') }}" alt=""><h3>Data and model</h3><p>Upload your data file, retrain, download.</p></a>
+<a class="card" href="{{ url_for('admin_users') }}"><img class="art" src="{{ url_for('static', filename='img/plan.svg') }}" alt=""><h3>Users</h3><p>View and remove accounts.</p></a>
+<a class="card" href="{{ url_for('admin_audit') }}"><img class="art" src="{{ url_for('static', filename='img/predict.svg') }}" alt=""><h3>Audit log</h3><p>Sign-ins, overrides and retraining.</p></a>
+</div>
+{% endblock %}

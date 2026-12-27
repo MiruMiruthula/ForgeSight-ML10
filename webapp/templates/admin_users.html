@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Users{% endblock %}
+{% block body %}
+<h1>Users</h1><div class="scroll"><table><tr><th>Username</th><th>Role</th><th>Created</th><th></th></tr>
+{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.role }}</td><td>{{ u.created }}</td><td>{% if u.role == 'user' %}<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ u.id }}"><button class="btn ghost small">Remove</button></form>{% endif %}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

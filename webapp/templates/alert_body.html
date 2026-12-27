@@ -1,0 +1,9 @@
+{% if m.risk is not none %}
+<p><b class="big">{{ (m.risk*100)|round|int }}%</b> estimated risk · model range {{ (m.low*100)|round|int }}–{{ (m.high*100)|round|int }}% · <b>{{ m.confidence }}</b> confidence</p>
+{% endif %}
+<p><b>Lead time:</b> {{ m.lead }}</p>
+{% if m.risk is not none %}<h4>Key factors</h4>
+{% if m.factors %}<ul>{% for f in m.factors %}<li>{{ f.name }}{% if f.value is not none %}: {{ f.value }}{% endif %} <span class="muted">({{ f.strength }} push upward)</span></li>{% endfor %}</ul>
+{% else %}<p class="muted">No reading is pushing the risk up noticeably.</p>{% endif %}
+{% for l in m.limits %}<div class="limit">{{ l }}</div>{% endfor %}
+{% endif %}

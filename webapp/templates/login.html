@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}{{ 'Admin' if admin else 'User' }} sign in{% endblock %}
+{% block body %}
+<div class="auth">
+  <img src="{{ url_for('static', filename='img/admin.svg' if admin else 'img/technician.svg') }}" alt="">
+  <form method="post" class="card">
+    <h1>{{ 'Administrator' if admin else 'Technician' }} sign in</h1>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Username<input name="username" required maxlength="40" autocomplete="username"></label>
+    <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="btn">Sign in</button>
+    {% if admin %}<p class="muted">Username <code>admin</code>. The password is the ADMIN_PASSWORD set on the server.</p>
+    {% else %}{% if demo %}<p class="muted">Demo: <code>technician</code> / <code>demo1234</code></p>{% endif %}<p>New here? <a href="{{ url_for('register') }}">Create an account</a></p>{% endif %}
+  </form>
+</div>
+{% endblock %}

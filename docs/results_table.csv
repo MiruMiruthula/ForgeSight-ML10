@@ -1,0 +1,9 @@
+Method,Set,Caught,Recall 95% range,False alarms/day,Lead h,Avg precision,Cost
+Usage-age baseline,test,15/21,0.5-0.862,1.822,19.0,0.196,11120.0
+Usage-age baseline,held_out,11/19,0.363-0.769,0.247,20.0,0.153,8840.0
+Logistic regression,test,20/21,0.773-0.992,0.068,14.0,0.875,2880.0
+Logistic regression,held_out,18/19,0.754-0.991,0.008,14.5,0.9,2640.0
+Random forest,test,20/21,0.773-0.992,0.11,15.5,0.873,2360.0
+Random forest,held_out,18/19,0.754-0.991,0.03,17.5,0.909,2960.0
+Isolation forest (anomaly),test,20/21,0.773-0.992,0.055,13.0,0.827,2200.0
+Isolation forest (anomaly),held_out,17/19,0.686-0.971,0.027,14.0,0.803,2960.0

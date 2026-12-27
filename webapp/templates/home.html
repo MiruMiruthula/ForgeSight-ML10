@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Predictive maintenance{% endblock %}
+{% block body %}
+<section class="hero">
+  <div><span class="eyebrow">Predictive maintenance for training workshops</span>
+    <h1>Hear the machine<br><em>before it stops.</em></h1>
+    <p>ForgeSight reads temperature, vibration, load and running hours, then tells your technicians which machines to inspect first, how sure it is, and why.</p>
+    <div class="actions"><a class="btn" href="{{ url_for('login') }}">Open the dashboard</a><a class="btn ghost" href="{{ url_for('register') }}">Create an account</a></div>
+    {% if demo %}<p class="muted">Try it now with <code>technician</code> / <code>demo1234</code></p>{% endif %}
+  </div>
+  <img src="{{ url_for('static', filename='img/hero.svg') }}" alt="Illustration of a monitored workshop">
+</section>
+<section class="stats">
+  <div><b>{{ count }}</b><span>machines monitored</span></div>
+  <div><b>{{ meta.horizon_hours }} h</b><span>warning window (operating hours)</span></div>
+  <div><b>4</b><span>methods compared</span></div>
+  <div><b>{{ meta.rows }}</b><span>sensor records analysed</span></div>
+</section>
+<section class="grid three">
+  <article class="card"><img class="art" src="{{ url_for('static', filename='img/sense.svg') }}" alt=""><h3>Sense</h3><p>Handles gaps in readings and understands that maintenance resets what normal looks like.</p></article>
+  <article class="card"><img class="art" src="{{ url_for('static', filename='img/predict.svg') }}" alt=""><h3>Forecast</h3><p>Gives a risk estimate with a range and the readings that pushed it up.</p></article>
+  <article class="card"><img class="art" src="{{ url_for('static', filename='img/plan.svg') }}" alt=""><h3>Plan</h3><p>Fits inspections into the technician hours you actually have. You can override any alert.</p></article>
+</section>
+{% endblock %}

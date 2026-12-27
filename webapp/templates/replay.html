@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Offline replay{% endblock %}
+{% block body %}
+<h1>Offline replay</h1>
+<div class="limit">REPLAY MODE: recorded test data played back step by step. These are not current conditions, and nothing here changes schedules.</div>
+<form class="card inline" method="get"><label>Machine<select name="machine">{% for i in ids %}<option {{ 'selected' if i == mid }}>{{ i }}</option>{% endfor %}</select></label><button class="btn ghost">Load</button>
+<button type="button" class="btn" id="play">Play</button><label>Step<input type="range" id="pos" min="1" value="1"></label></form>
+<section class="stats"><div><b id="rt">–</b><span>time</span></div><div><b id="rr">–</b><span>risk</span></div><div><b id="ra">–</b><span>alert state</span></div></section>
+<script type="application/json" id="series">{{ data|tojson }}</script>
+<div class="card"><h3>Risk</h3><div class="chart" data-key="risk" data-color="#f59e0b"></div></div>
+<div class="grid two"><div class="card"><h3>Temperature °C</h3><div class="chart" data-key="temperature" data-color="#f43f5e"></div></div><div class="card"><h3>Vibration</h3><div class="chart" data-key="vibration" data-color="#22d3ee"></div></div></div>
+{% endblock %}

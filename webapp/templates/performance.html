@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Model accuracy{% endblock %}
+{% block body %}
+<h1>How accurate is it?</h1>
+<p>Selected model: <b>{{ meta.results[meta.chosen].name }}</b> (chosen on validation cost). Warning window {{ meta.horizon_hours }} h. Data: {{ meta.source }}.</p>
+{% for part, label in [('test', 'Later time period (same machines)'), ('held_out', 'Held-out machines: ' ~ meta.held_out|join(', '))] %}
+{% if meta.results[meta.chosen].get(part) %}<h2>{{ label }}</h2><div class="scroll"><table>
+<tr><th>Method</th><th>Faults caught</th><th>Recall (95% range)</th><th>False alarms/day</th><th>Median lead</th><th>Precision of alerts</th><th>Average precision</th><th>Policy cost</th></tr>
+{% for k, r in meta.results.items() %}{% set x = r[part] %}<tr class="{{ 'chosen' if k == meta.chosen }}"><td>{{ r.name }}</td><td>{{ x.events_caught }}/{{ x.events }}</td><td>{{ (x.event_recall*100)|round|int }}% ({{ (x.recall_low*100)|round|int }}–{{ (x.recall_high*100)|round|int }})</td><td>{{ x.false_alarms_per_day }}</td><td>{{ x.median_lead_hours|int }} h</td><td>{{ (x.alert_precision*100)|round|int }}%</td><td>{{ x.average_precision }}</td><td>{{ x.policy_cost|int }}</td></tr>{% endfor %}
+</table></div>{% endif %}{% endfor %}
+<p class="muted">Faults are rare ({{ (meta.positive_share*100)|round(1) }}% of training rows are inside a warning window), so plain accuracy is not reported. False alarms/day counts the whole group of machines per calendar day.</p>
+{% endblock %}

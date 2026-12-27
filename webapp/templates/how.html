@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}How it works{% endblock %}
+{% block body %}
+<h1>How it works</h1>
+<div class="grid two">
+<div class="steps">
+  <div class="card"><h3>1. Records come in</h3><p>One row per operating hour: temperature, vibration, load, running hours and maintenance events.</p></div>
+  <div class="card"><h3>2. Maintenance resets the baseline</h3><p>Trends are measured from the last maintenance. Readings from before the reset are not mixed in.</p></div>
+  <div class="card"><h3>3. Risk is estimated</h3><p>The question: will this machine fault within the next {{ meta.horizon_hours }} operating hours? Only past readings are used.</p></div>
+  <div class="card"><h3>4. Inspections are queued</h3><p>Highest risk first, limited by technician hours. A person makes the final decision.</p></div>
+</div>
+<img class="side" src="{{ url_for('static', filename='img/hero.svg') }}" alt="">
+</div>
+{% endblock %}
